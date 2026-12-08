@@ -1,0 +1,11 @@
+DPG CAD 0.25.2
+
+Sửa lỗi
+- STRETCH với nhiều đối tượng: khi quét nhiều cửa sổ crossing trước rồi mới gọi lệnh, mọi đối tượng trong tất cả các cửa sổ đều được kéo dãn, không chỉ những đối tượng trong cửa sổ quét sau cùng. Bỏ chọn (Shift) và chọn lại vẫn tính đúng vùng kéo dãn.
+- Khi lệnh đang hỏi chọn đối tượng (Select objects), con trỏ chỉ còn ô chọn vuông, ẩn các đường chữ thập. Áp dụng cho mọi lệnh có bước chọn đối tượng.
+
+Tính năng mới
+- STRETCH kéo dãn được cung tròn (ARC): nếu cửa sổ chứa một đầu cung, đầu đó dịch đi và cung giữ nguyên góc ở tâm; nếu chứa cả hai đầu, cả cung dời đi.
+- STRETCH kéo dãn được SPLINE: các điểm đi qua (fit point) hoặc điểm điều khiển nằm trong cửa sổ được dịch đi, đường cong vẫn đi qua các điểm đó.
+- STRETCH kéo dãn được LEADER: từng đỉnh nằm trong cửa sổ được dịch riêng.
+- STRETCH kéo dãn được MLEADER: quét vào đầu mũi tên thì chỉ mũi tên dịch, chữ hoặc bóng giữ nguyên; quét vào chữ, bóng hoặc đoạn gãy thì cụm chữ cùng đoạn gãy dịch đi, mũi tên giữ nguyên chỗ chỉ. Điểm gấp tự dịch theo để đoạn gãy luôn nằm ngang, kể cả khi chỉ quét hẹp qua chữ.

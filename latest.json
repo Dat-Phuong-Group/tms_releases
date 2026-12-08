@@ -1,0 +1,27 @@
+{
+    "app":  "DPG CAD",
+    "version":  "0.25.2",
+    "channel":  "stable",
+    "platform":  "windows-x64",
+    "released":  "2026-12-08",
+    "tag":  "dpg-cad-v0.25.2",
+    "release_page":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/tag/dpg-cad-v0.25.2",
+    "source_commit":  "1283186ed49257c50b730aa3714aeadd6fb478ab",
+    "notes":  "v0.25.2/RELEASE-NOTES.txt",
+    "files":  [
+                  {
+                      "name":  "DPG-CAD-V0.25.2-Windows-x64.msi",
+                      "kind":  "msi",
+                      "size":  37679104,
+                      "sha256":  "4dbb0a1156b378f6141e5f33561f97e39215e74588b752460714e519e321f7f6",
+                      "url":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/download/dpg-cad-v0.25.2/DPG-CAD-V0.25.2-Windows-x64.msi"
+                  },
+                  {
+                      "name":  "DPG-CAD-V0.25.2-Windows-x64-Portable.zip",
+                      "kind":  "portable-zip",
+                      "size":  47548994,
+                      "sha256":  "a015c54a83626b07f36cd506938f0351bdbfa1c4a3e69fd92972c45f92d83c9d",
+                      "url":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/download/dpg-cad-v0.25.2/DPG-CAD-V0.25.2-Windows-x64-Portable.zip"
+                  }
+              ]
+}
