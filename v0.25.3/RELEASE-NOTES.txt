@@ -1,0 +1,11 @@
+DPG CAD 0.25.3
+
+Sửa lỗi
+- XCLIP trên Xref: khung cắt mà một số bản vẽ (từ phần mềm CAD khác) lưu với hướng pháp tuyến có độ dài khác 1 nay được áp dụng bình thường. Trước đây khung cắt này bị bỏ qua nên cả Xref được vẽ ra, làm bản vẽ nặng và hiển thị sai.
+- Xref bị cắt nhiều lần: các đối tượng nằm hẳn ngoài khung cắt không còn được dựng ra. Mặt bằng lớn bị XCLIP nhiều lần mở nhẹ hơn, pan/zoom mượt hơn, và không tờ nào bị mất khung tên hay nền.
+- Chân Dim: các điểm định nghĩa trong Dim luôn hiện dạng chấm, bất kể PDMODE. Trước đây, với bản vẽ đặt PDMODE 3, chân mọi Dim hiện dấu chữ thập.
+
+Tính năng mới
+- Sửa chữ ngay tại chỗ: khi double-click hoặc sửa TEXT/DTEXT, định nghĩa thuộc tính (ATTDEF) hoặc chữ của Dim, một ô sửa một dòng mở ngay trên chữ và bôi chọn sẵn toàn bộ nội dung. Enter để lưu, Esc để huỷ. Gõ được tiếng Việt có dấu. Trước đây chỉ sửa được qua dòng lệnh.
+- Double-click vào Dim để sửa chữ của Dim; `<>` là giá trị đo tự động.
+- Double-click vào block có thuộc tính để sửa lần lượt từng thuộc tính bằng chính ô sửa đó.
