@@ -1,0 +1,25 @@
+DPG CAD 0.26.0
+
+Lưu ý khi cập nhật
+- Máy đang dùng DPG CAD 0.25.3 trở về trước cần tải bộ cài 0.26.0 và cài tay một lần. Các bản cũ đọc thông tin cập nhật ở một địa chỉ không còn dùng nên không tự thấy bản mới. Từ 0.26.0 trở đi, chương trình tự nhận bản mới từ kho phát hành của công ty.
+
+Tăng tốc
+- Phóng sát trên bản vẽ có nhiều Xref: phần khối và Xref nằm ngoài màn hình không còn được dựng lại mỗi lần zoom/pan. Trên tờ CLUB HOUSE, phóng sát 256 lần giảm từ khoảng 3,0 giây xuống 0,56 giây mỗi lần vẽ lại; nội dung trong khung nhìn không đổi.
+- Mở nhiều tờ dùng chung Xref: Xref đã đọc được giữ lại cho tờ sau. Mở tờ thứ hai dùng chung mặt bằng 13,8 MB, phần Xref giảm từ 7,4 giây xuống 0,4 giây. Xref đổi trên đĩa sẽ được đọc lại.
+- Các file Xref của một tờ được đọc song song (tối đa 4 file cùng lúc).
+- Đọc DWG/DXF nhanh hơn: mặt bằng 13,8 MB đọc từ 4,7 giây xuống 2,6 giây. Mở tờ mẫu: CLUB HOUSE từ 13,2 giây xuống 10,5 giây, POOL BAR từ 19,6 giây xuống 15,8 giây.
+
+Tính năng mới
+- Sửa thuộc tính khối (EATTEDIT): hộp thoại sửa thuộc tính block có 3 thẻ:
+  - Thuộc tính: xem và sửa giá trị từng thuộc tính.
+  - Tùy chọn chữ: kiểu chữ, căn lề, chiều cao, góc xoay, hệ số chiều rộng, góc nghiêng.
+  - Thuộc tính đối tượng: layer, màu, linetype, lineweight.
+  Nút Apply áp dụng ngay mà không đóng hộp thoại, nút Select block chọn block khác. Mọi thay đổi trong một lần OK hoàn tác bằng một lần U.
+- Double-click vào block có thuộc tính, hoặc gõ ED/DDEDIT rồi chọn block, đều mở hộp thoại này. TEXT, MTEXT, Dim, MLEADER và ATTDEF vẫn mở trình sửa quen thuộc của từng loại.
+- Biến TEXTEDITMODE:
+  - 0 (mặc định): ED/DDEDIT/TEXTEDIT sửa liên tiếp nhiều đối tượng trong một lệnh, Enter để kết thúc.
+  - 1: sửa một đối tượng rồi thoát lệnh.
+  Giá trị được ghi nhớ giữa các lần mở chương trình. Đặt bằng SETVAR hoặc tùy chọn Mode của lệnh ED.
+
+Thay đổi nhỏ
+- Ô sửa chữ tại chỗ: nhấp chuột ra ngoài ô sẽ lưu nội dung đã gõ và kết thúc lệnh, nhấp đó không chọn nhầm đối tượng nào.
