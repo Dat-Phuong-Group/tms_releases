@@ -1,0 +1,33 @@
+DPG CAD 0.27.0 — Đợt B: Xref, ảnh và PDF nền.
+
+PDF nền
+- Trang PDF hiện bằng nét vector sắc nét thay cho ảnh.
+- Đọc và ghi PDFUNDERLAY/PDFDEFINITION trong DXF và DWG. PDF nền trong bản vẽ AutoCAD mở ra hiện đúng trang.
+- PDF nền tôn trọng các lớp đã ẩn bằng ULAYERS, đường cắt PDFCLIP (cả cắt thường và Invert), PDFFRAME 0/1/2, Monochrome và Fade.
+- Bắt điểm được vào nét trong PDF, tắt/bật bằng PDFOSNAP hoặc UOSNAP. Chỉ xét vùng quanh con trỏ nên không làm chậm màn hình.
+
+Ảnh và khung
+- IMAGECLIP (gõ tắt ICL) và PDFCLIP cắt theo hình chữ nhật, đa giác hoặc polyline kín, có cắt ngược (Invert).
+- IMAGEFRAME, PDFFRAME, FRAME được lưu như AutoCAD.
+- Ảnh và PDF theo DRAWORDER, đưa được lên trên hatch đặc.
+- IMAGEADJUST (gõ tắt IAD) có hộp thoại xem trước trực tiếp.
+- TRANSPARENCY làm trong nền ảnh đen trắng.
+- Lệnh mới -IMAGE (Attach, Detach, Unload, Reload, Path).
+
+Bảng External References
+- Ba nhóm DWG, Ảnh, PDF nền, mỗi nhóm có trạng thái Loaded/Unloaded/Not Found.
+- Chuột phải: Reload, Unload, Detach.
+
+Xref
+- Báo khi file Xref thay đổi trên đĩa, kèm Reload và Dismiss; chương trình không tự nạp lại.
+- REFEDIT sửa được block và Xref lồng bên trong, và tham chiếu lật gương hoặc co giãn khác nhau theo X, Y.
+- ATTACH trong script gắn DWG/DXF làm Xref.
+
+Chữ
+- TEXT/ATTDEF viết ngược và lộn ngược được đọc, lưu và chỉnh trong Properties.
+
+Giới hạn hiện tại của PDF nền
+- Chưa hiện ảnh nhúng trong PDF.
+- Chưa áp vùng cắt bên trong PDF.
+- Nét luôn mảnh.
+- Contrast chưa tác dụng lên nét vector.

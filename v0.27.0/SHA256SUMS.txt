@@ -1,0 +1,2 @@
+e73eb090cb003f46036e4cb00babb94f9cea8ddc6fbdf4c574974531dfa0dc7b  DPG-CAD-V0.27.0-Windows-x64.msi
+58746d5e353c4ddaa86615f7af1fad50245f93f52eae4fd174720be0a73ef1f1  DPG-CAD-V0.27.0-Windows-x64-Portable.zip
