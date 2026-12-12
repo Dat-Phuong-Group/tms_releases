@@ -1,0 +1,44 @@
+DPG CAD 0.28.0 — Đợt C: hệ tọa độ, layout, đóng gói và thiết lập.
+
+Hệ tọa độ UCS
+- UCS hỏi như AutoCAD 2027: hiện tên UCS đang dùng; có Face, NAmed, OBject, Previous, View, World, X, Y, Z, ZAxis.
+- NAmed có Restore, Save, Delete, ?; các phím tắt cũ (S, R, D, ?) vẫn dùng được. OBject nhận cả cung tròn, đường tròn và điểm.
+- UCS được lưu cùng bản vẽ (DXF và DWG), mở lại không còn trở về WCS. Mỗi bản vẽ có UCS Previous riêng.
+- PLAN [Current ucs/Ucs/World] nhận cả tên UCS đã lưu.
+- UCSICON ON, OFF, All, Noorigin, ORigin. Biểu tượng xoay theo UCS và theo góc xoay màn hình, đứng tại gốc UCS khi được đặt như vậy; menu của biểu tượng chuyển giữa World và các UCS đã lưu.
+- -PAN: nhấn Enter ở điểm thứ hai thì lấy điểm đầu làm độ dời, theo trục của UCS.
+- ZOOM Extents, ZOOM All và nhấp đúp chuột giữa đặt bản vẽ phía trên dòng lệnh nổi, kể cả khi màn hình đang xoay.
+
+ViewCube xoay mặt bằng
+- Hai mũi tên cong xoay màn hình 90°.
+- Bấm N, E, S, W để đưa hướng đó lên trên (bấm W thì W lên trên, N sang phải); các chữ quay theo.
+- Kéo vòng la bàn để xoay góc bất kỳ. ZOOM Previous trở lại góc trước khi kéo.
+- Home đưa về 0° (N ở trên) rồi Zoom Extents.
+
+Layout từ mẫu (LAYOUT Template)
+- Chuột phải thẻ layout > From Template..., hoặc Insert > Layout > Layout from Template...
+- Lấy layout từ file .dwt, .dwg hoặc .dxf, kèm thiết lập trang, đối tượng trên layout, khung nhìn và các block, lớp, kiểu chữ, kiểu kích thước dùng đến.
+- Tên trùng được thêm " (2)". Một lần U hoàn tác cả lần chèn.
+
+Đóng gói bản vẽ (ETRANSMIT)
+- File > eTransmit...: gom bản vẽ cùng Xref lồng nhau, ảnh và PDF nền thành một file .zip hoặc một thư mục, kèm transmittal.txt liệt kê từng file và các tham chiếu bị thiếu.
+- Đường dẫn tham chiếu trong bản sao được đổi về tên file, nên mở trên máy khác không bị Not Found. Bản gốc không bị thay đổi.
+- -ETRANSMIT cho script và dòng lệnh.
+
+Mang thiết lập sang máy khác (EXPORTSETTINGS / IMPORTSETTINGS)
+- Tools > Export Settings... / Import Settings..., hoặc hai nút trên thẻ Profiles của OPTIONS.
+- Một file JSON gồm giao diện, phím tắt, Quick Access, bắt điểm, chọn đối tượng, alias lệnh, AutoCorrect, mẫu bản vẽ mặc định, lưu tự động và máy in.
+- File được kiểm tra trước khi nhập; thiết lập cũ được sao lưu thành app.ron.bak; áp dụng ngay, không cần khởi động lại.
+- Không mang theo những gì thuộc riêng một máy: kích thước cửa sổ, danh sách file gần đây, thư mục LISP/PGP, thư mục lưu tự động.
+
+Con trỏ và quét chọn
+- Crosshair cỡ 100 chạm đủ bốn mép vùng vẽ.
+- Crosshair và ô chọn nằm đúng giữa điểm ảnh nên nét sắc, không nhòe.
+- Khi quét khung chọn (Window xanh dương viền liền, Crossing xanh lá viền đứt), các đối tượng sẽ được chọn sáng lên ngay trong lúc rê chuột. Quá 2000 đối tượng thì không tô sáng trước.
+
+Giới hạn hiện tại
+- ETRANSMIT chưa kèm font SHX và bảng kiểu in CTB/STB; mỗi gói tối đa 2 GB và 1000 file; chưa có trên bản web.
+- EXPORTSETTINGS chưa mang bố cục các bảng (palette) và bảng kiểu in.
+- UCSICON Selectable và Properties chưa có.
+
+Bản sau (0.28.1): EXPORTLAYOUT (xuất layout sang Model) và các tùy chọn còn lại của OPTIONS (Files, Plot and Publish, System; Fade control, VIEWRES, khử răng cưa MSAA, bật/tắt thẻ file và thẻ layout).

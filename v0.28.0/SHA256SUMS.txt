@@ -1,0 +1,2 @@
+a16d488f6c3bffe2875f226596e07ea41284e75d8591ab148eb23b227012ace1  DPG-CAD-V0.28.0-Windows-x64.msi
+fcd5acc1dc36b003c293d0c0086d72bbeb17d4dc6d2a9de58f75deb3129767cb  DPG-CAD-V0.28.0-Windows-x64-Portable.zip
