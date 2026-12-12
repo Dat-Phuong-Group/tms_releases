@@ -1,0 +1,21 @@
+DPG CAD 0.28.1 — OPTIONS đầy đủ hơn, EXPORTLAYOUT, con trỏ không còn bị xé hình.
+
+Con trỏ mượt trên máy không có card đồ họa rời
+- Hết hiện tượng đường dọc của crosshair bị xé thành nhiều đoạn lệch nhau khi rê chuột ngang nhanh: trên Windows, mỗi khung hình giờ được đưa ra màn hình trọn vẹn theo nhịp quét (V-Sync).
+- Máy chỉ có card đồ họa tích hợp (Intel UHD/Iris...) tự dùng khử răng cưa 2× thay vì 4×, nhẹ hơn cho mỗi lần vẽ lại. Lựa chọn đã đặt trong OPTIONS > Display vẫn được giữ nguyên.
+
+OPTIONS
+- Thẻ Files (mới): tệp mẫu cho QNEW, thư mục tìm font SHX, thư mục tìm Xref và ảnh (file không có ở đường dẫn cũ sẽ được tìm theo tên trong các thư mục này), thư mục lưu tự động; mở nhanh các thư mục thiết lập, máy in, LISP và nhật ký.
+- Thẻ Plot and Publish (mới): máy in và bảng kiểu in mặc định cho layout mới và cho bản in từ Model; thư mục mặc định khi in ra file; PLOTTRANSPARENCYOVERRIDE.
+- Thẻ System (mới): nạp acad.lsp cho mỗi bản vẽ, thông báo khi file Xref thay đổi trên đĩa, ghi báo cáo khi chạy AUDIT.
+- Thẻ Display: làm mờ Xref và phần ngoài REFEDIT (Fade control), độ mịn đường cong VIEWRES, bật/tắt thẻ file và thẻ layout, khử răng cưa MSAA 4× / 2× / Tắt (áp dụng từ lần mở sau).
+- Thẻ Open and Save: số file dùng gần đây (0–50).
+- Nút Reset giữ nguyên ngôn ngữ, tệp mẫu và các thư mục tìm kiếm.
+
+Xuất layout sang Model (EXPORTLAYOUT)
+- File > Export Layout to Model..., hoặc chuột phải thẻ layout.
+- Đối tượng trên layout và nội dung từng khung nhìn được đưa vào Model của một bản vẽ mới (.dwg hoặc .dxf), đúng vị trí, tỉ lệ và góc xoay như khi in; mỗi khung nhìn thành một block được cắt theo biên khung nhìn. Lớp bị đóng băng trong khung nhìn không được xuất.
+
+Giới hạn hiện tại
+- EXPORTLAYOUT chưa giữ màu ghi đè lớp theo khung nhìn (VP Color) và tỉ lệ chú thích riêng từng khung nhìn.
+- Thông báo Xref chỉ có Bật/Tắt (chưa có mức chỉ hiện biểu tượng).

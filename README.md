@@ -20,7 +20,7 @@ Tệp cài không được commit vào git, để repo không phình to. Chúng 
 Trong PowerShell, chạy lệnh sau rồi so kết quả với `SHA256SUMS.txt`:
 
 ```powershell
-(Get-FileHash .\DPG-CAD-V0.28.0-Windows-x64.msi -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\DPG-CAD-V0.28.1-Windows-x64.msi -Algorithm SHA256).Hash.ToLower()
 ```
 
 Các bộ cài chưa được ký số, nên SmartScreen và DPG-Agent có thể gắn cờ "chưa ký".
