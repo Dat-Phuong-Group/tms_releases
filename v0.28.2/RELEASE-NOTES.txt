@@ -1,0 +1,12 @@
+DPG CAD 0.28.2 — bản vá nóng: mở lại được trên máy chỉ có card đồ họa tích hợp.
+
+Sửa lỗi không mở được chương trình (V0.28.1)
+- V0.28.1 bấm mở là thoát ngay trên máy văn phòng chỉ có card đồ họa tích hợp. Nguyên nhân: bản này chọn khử răng cưa 2× cho các máy đó, nhưng chưa bật tính năng đồ họa cần cho mức 2×, nên trình điều khiển đồ họa từ chối tạo cửa sổ. Lỗi này cũng xảy ra trên mọi máy đã chọn 2× trong OPTIONS > Display.
+- Nay DPG CAD kiểm tra mức khử răng cưa mà card thực sự hỗ trợ trước khi mở cửa sổ: 2× chỉ được dùng khi card hỗ trợ, nếu không thì tắt. Mức 4× và Tắt không đổi.
+- Nếu cửa sổ vẫn không mở được, lỗi được ghi vào tệp nhật ký (%APPDATA%\DPG CAD\logs\cadcraft.log) và DPG CAD tự mở lại một lần với khử răng cưa tắt.
+
+Giao diện tiếng Việt và tiếng Trung
+- Cửa sổ Tùy biến nhấp phải (OPTIONS > User Preferences) và phần Nhập của ALIASEDIT nay đã được dịch. Bộ kiểm tra tự động giờ báo lỗi ngay nếu có chuỗi giao diện nào chưa có bản tiếng Việt hoặc tiếng Trung.
+
+Lưu ý cập nhật
+- Các máy văn phòng đã cập nhật lên V0.28.1 bị lỗi không mở được ứng dụng sẽ không thể tự cập nhật qua updater; vui lòng tải bộ cài MSI hoặc bản Portable của V0.28.2 để cài đè thủ công.
