@@ -1,0 +1,47 @@
+DPG CAD 0.29.0 — Dòng lệnh theo chuẩn AutoCAD 2027, tùy biến giao diện (CUI), Workspace và Macro.
+
+**Dòng lệnh theo chuẩn AutoCAD 2027**
+- Lời nhắc gọn như AutoCAD: một danh sách tùy chọn trong `[ ]`, một dấu hai chấm, giá trị mặc định trong `< >`; dòng lệnh hiện đúng tên lệnh AutoCAD, báo lỗi ngắn gọn bằng lời thường.
+- TRIM/EXTEND: giữ Shift khi chọn (kể cả quét cửa sổ) để đảo qua lại cắt/kéo dài. FILLET/CHAMFER: giữ Shift khi chọn đối tượng thứ hai để nối góc nhọn (bán kính/khoảng vát 0).
+- COPY: thêm Array, Undo và mOde (COPYMODE: chép một lần hay nhiều lần); nhấn Enter ở điểm thứ hai thì lấy điểm cơ sở làm khoảng dời.
+- Gõ OS/OSNAP mở hộp thoại Drafting Settings (F3 vẫn bật/tắt truy bắt điểm); thêm -OSNAP, -STYLE; REGION, DIMCONTINUE và DIMBASELINE chọn đối tượng theo chuẩn.
+- Công cụ layer: LAYISO/LAYUNISO có Settings (Off hoặc Lock and fade); LAYOFF/LAYFRZ có Settings và Undo; LAYON/LAYTHW/LAYERP báo kết quả như AutoCAD.
+- Chữ, mặt cắt, bảng: MTEDIT; TEXTEDIT có chế độ sửa liên tục; -HATCH đủ tùy chọn; -TABLE và hộp thoại Insert Table (gõ TABLE/TB); Ctrl+Enter kết thúc ô nhập chữ.
+- Kích thước: DIM có aliGn, Distribute, Layer; lời nhắc DIMANGULAR theo chuẩn; hộp thoại Geometric Tolerance (TOLERANCE).
+- QLEADER có hộp thoại Leader Settings; khi CMDDIA = 1, phần chữ của LEADER/QLEADER nhập ngay trên bản vẽ.
+- Hộp thoại mới: Block Definition, Insert, Purge, Delete Duplicate Objects (OVERKILL), View Manager, Viewports (trong Model). FILEDIA áp dụng cho XATTACH và RECOVER. -INSERT có Units/Conversion.
+- REVCLOUD có Modify; PEDIT Multiple sửa được spline; -LINETYPE có Create; -LAYER có Xref (đặt lại thuộc tính lớp Xref về nguyên bản); -VPORTS có Toggle.
+- CHSPACE như AutoCAD 2027: từ chối khi đang ở thẻ Model, cho chọn khung nhìn, quy đổi tỷ lệ/tọa độ và trả về đúng MSPACE/PSPACE sau khi chuyển.
+
+**Thay đổi giá trị mặc định (Lưu ý cho anh em nâng cấp từ 0.28.2)**
+- TRIM/EXTEND mặc định chế độ Quick (`TRIMEXTENDMODE = 1`) như AutoCAD 2027. Ai quen cách chọn biên trước chỉ cần gõ `TRIM` -> `mOde` -> `Standard`, máy sẽ tự nhớ lựa chọn này trong hồ sơ người dùng.
+- PICKADD mặc định `2` (chọn cộng dồn không cần giữ Shift), AUTOSNAP mặc định `63`.
+- Gõ lệnh DYNMODE trên dòng lệnh sẽ hỏi nhập giá trị `<3>` thay vì bật/tắt ngay (phím F12 và nút trên thanh trạng thái vẫn bật/tắt như cũ). SETVAR hiện số theo chuẩn AutoCAD, ví dụ `<0.0000>`.
+
+**Biến hệ thống mới**
+- Lưu theo hồ sơ người dùng: CMDDIA, PEDITACCEPT, OFFSETGAPTYPE, DELOBJ, HPASSOC, ATTDIA, COPYMODE, LAYLOCKFADECTL, MTEXTED, LAYERPMODE, APBOX.
+- Lưu theo bản vẽ: DRAWORDERCTL, MSLTSCALE, HPORIGIN.
+
+**Tùy biến giao diện (CUI)**
+- Cửa sổ Customize User Interface (gõ CUI) gồm 3 phần:
+  - Cây Customizations: Workspaces, Quick Access Toolbar, Ribbon (tab, panel), Toolbars, phím tắt, nút chuột, lệnh tắt gõ phím (Alias). Chuột phải để Tạo mới, Đổi tên, Nhân bản, Xóa, Ẩn/Hiện.
+  - Danh sách lệnh: tìm theo tên hoặc lệnh tắt, lọc Tất cả / Có sẵn / Tùy chỉnh; kéo thả lệnh vào Quick Access, panel ribbon (kể cả phần mở rộng ▾) hoặc toolbar, hoặc dùng các nút Thêm / Chuyển lên / Chuyển xuống / Gỡ bỏ / Thêm dấu phân cách.
+  - Thuộc tính: lệnh tùy chỉnh có Tên, Mô tả, Macro và Biểu tượng; workspace có danh sách tab ribbon và toolbar để tích chọn.
+- Lệnh tùy chỉnh (Macro): `^C` hủy lệnh, `;` hoặc dấu cách là Enter, `\` chờ người dùng nhập, `_` giữ tên lệnh tiếng Anh (ví dụ `^C^C_rectang;0,0;420,297`). Gán được phím tắt, đặt được lên ribbon, toolbar và Quick Access.
+- Ribbon, toolbar và Quick Access đều sửa được: thêm tab/panel/toolbar riêng, đổi tên cả mục có sẵn, ẩn nút, thêm dấu phân cách.
+- Nút chuột: tùy biến chuột phải (kể cả Shift/Ctrl + chuột phải), chuột giữa, nhấp đúp chuột giữa và nút 4/5; dùng chung thiết lập với OPTIONS ▸ User Preferences ▸ Right-Click Customization.
+- Workspace: có sẵn "Drafting & Annotation" và "Classic"; lệnh WORKSPACE/WSCURRENT; nút bánh răng chuyển nhanh ở góc phải thanh trạng thái; Save Current As và Workspace Settings. Mỗi workspace nhớ ribbon, thanh menu, toolbar, bảng thuộc tính và các tab/toolbar được hiện.
+- Transfer (CUIEXPORT/CUIIMPORT): xuất và nhập toàn bộ tùy biến ra file để chuyển sang máy khác.
+- Reset: đưa từng phần (phím tắt, alias, Quick Access, nút chuột, workspace, ribbon, toolbar, lệnh tùy chỉnh) hoặc tất cả về mặc định, có hỏi xác nhận trước.
+- Mọi thay đổi có hiệu lực ngay và được lưu trong hồ sơ người dùng.
+
+**Sửa lỗi**
+- Không còn bị thoát chương trình khi xác nhận nhập file tùy biến (CUIIMPORT) hoặc Reset ngay trong cửa sổ tùy biến.
+
+**Giới hạn hiện tại**
+- File tùy biến là định dạng riêng của DPG CAD (JSON), chưa đọc được file `.cuix`; biểu tượng lệnh tùy chỉnh chọn từ bộ biểu tượng có sẵn; macro chưa hỗ trợ DIESEL.
+- Leader Settings chưa có thẻ Attachment và chú thích kiểu Tolerance.
+- MEASUREGEOM chưa có Quick/Mode (đo nhanh khi rê chuột) và -VPORTS chưa có MOde: chọn các tùy chọn này chỉ hiện thông báo.
+- REVCLOUD Modify bắt vào đỉnh gần nhất của đám mây.
+- MTEXTED và DRAWORDERCTL mới lưu giá trị, chưa đổi cách làm việc.
+- Hộp thoại Viewports chỉ dùng trong Model (trên layout dùng dòng lệnh -VPORTS); quy đổi đơn vị của -INSERT chỉ áp dụng khi chèn tương tác.
