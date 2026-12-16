@@ -1,0 +1,10 @@
+**DPG CAD 0.29.1 (bản vá)**
+
+**Cải tiến**
+- Kích đúp vào một Block không có thuộc tính sẽ mở hộp thoại *Edit Block Definition*, chọn sẵn đúng block đó. Với Dynamic Block, hộp thoại chọn block gốc. Xref và block ẩn danh không phản hồi. Block có thuộc tính vẫn mở trình sửa thuộc tính như trước.
+- Biến hệ thống mới `DBLCLKEDIT` (mặc định 1). Đặt 0 để tắt việc sửa đối tượng bằng kích đúp; kích đúp vào viewport vẫn chuyển không gian như cũ.
+- Kích đúp file `.dwg`/`.dxf` trong Windows Explorer khi DPG CAD đang chạy sẽ mở file thành tab mới trong cửa sổ hiện có, không bật cửa sổ thứ hai. Chọn nhiều file cùng lúc cũng gom vào một cửa sổ. File đã mở sẵn thì DPG CAD chuyển thẳng sang tab đó.
+
+**Lưu ý**
+- Khi cửa sổ DPG CAD đang bị che, Windows có thể chỉ nháy biểu tượng trên taskbar thay vì đưa cửa sổ lên trước.
+- Bảng Excel nhúng (OLE) sẽ được làm trong bản 0.30.0.
