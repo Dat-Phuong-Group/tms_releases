@@ -1,0 +1,12 @@
+**DPG CAD 0.29.2 (bản vá)**
+
+**Sửa lỗi và cải tiến theo góp ý của đội kỹ thuật**
+- **Block có thuộc tính (ATTDEF):** khi `ATTDIA = 1`, lệnh INSERT mở hộp *Edit Attributes* để nhập mọi giá trị thuộc tính trong một lần (Enter chuyển sang ô kế tiếp, ô cuối là OK). Tạo block từ hộp *Block Definition* với các ATTDEF trong vùng chọn cũng hỏi giá trị cho block vừa chèn.
+- **STRETCH:** khung crossing kéo cả các đỉnh nằm trong khung của Hatch, 3D Polyline, 3D Face và các điểm của kích thước góc, bán kính, đường kính, chiều dài cung. Con trỏ chữ thập ẩn khi đang kéo khung.
+- **ALIGN:** câu hỏi *Scale objects based on alignment points? [Yes/No]* hiện danh sách Yes/No ngay trong Dynamic Input (mặc định No), ngoài menu chuột phải như trước.
+- **Bắt điểm Intersection:** không còn bỏ sót giao điểm dưới con trỏ khi chi tiết có đường bao gồm nhiều đoạn ngắn (thường gặp trong file DWG). Hatch vẫn không tham gia bắt điểm khi `OSNAPHATCH = 0`, giống AutoCAD.
+- **XREF / XR:** mở bảng *External References* ra phía trước, không bị thu nhỏ và đủ cao để thấy danh sách. Attach DWG, Reload, Unload, Detach, Bind dùng được như trước.
+- **Alias (CUI > Typed Shortcuts):** danh sách có đủ toàn bộ lệnh; lệnh chưa có alias có nút *Thêm alias*. Mọi alias, kể cả alias sẵn có của DPG CAD, đều sửa và xóa được (xóa alias sẵn có là tắt nó; *Khôi phục alias của DPG CAD* đưa lại). Thêm *Nhập .pgp* và *Xuất .pgp* theo dạng `ALIAS, *COMMAND`.
+
+**Lưu ý**
+- Công cụ tạo Dynamic Block trong BEDIT và bảng Excel nhúng (OLE) sẽ có trong bản 0.30.0.
