@@ -1,0 +1,11 @@
+**DPG CAD 0.29.3 (bản vá)**
+
+**Sửa lỗi và cải tiến theo góp ý của đội kỹ thuật**
+- **Quét crossing với Block:** chỉ chọn block khi khung quét chạm vào nét thật của block, vào ô chữ/thuộc tính (xoay, co giãn theo block, kể cả block lồng nhau) hoặc vùng tô đặc. Quét một ô nhỏ vào khoảng trống trong khung tên không còn chọn cả khung. Bấm chọn bằng chuột cũng theo quy tắc này (bấm lên chữ trong block vẫn chọn được). Quét *window* giữ nguyên: phải bao trọn block.
+- **Extra Tools > Command Aliases:** dùng giống *CUI > Typed Shortcuts*: mọi alias, kể cả alias sẵn có của DPG CAD, đều sửa và gỡ được (gỡ alias sẵn có là tắt nó; *Khôi phục alias của DPG CAD* đưa lại); thêm *Xuất .pgp* theo dạng `ALIAS, *COMMAND`. Danh sách alias cao hơn.
+- **REINIT:** mở hộp *Khởi tạo lại* có ô *Tệp PGP*; đánh dấu rồi OK để đọc lại tệp alias đã nạp.
+- **CUI > Typed Shortcuts:** sau *Nhập .pgp* hiện số alias vừa nhập; danh sách cao hơn.
+- **Hộp In (Plot) và Page Setup:** không còn hiện "-0"; nút *Sửa...* cạnh *Bảng nét in* mở *Trình quản lý kiểu in* (STYLESMANAGER), đóng lại thì quay về hộp đang mở với thiết lập giữ nguyên.
+
+**Lưu ý**
+- Cửa sổ APPLOAD, danh sách thả xuống trên Ribbon, thư mục `.ctb` và đơn vị mm/inch trong hộp In, công cụ tạo Dynamic Block trong BEDIT, mẫu xem trước trong DIMSTYLE và bảng Excel nhúng sẽ có trong bản 0.30.0.
