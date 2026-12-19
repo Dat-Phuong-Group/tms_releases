@@ -1,27 +1,27 @@
 {
     "app":  "DPG CAD",
-    "version":  "0.29.3",
+    "version":  "0.29.4",
     "channel":  "stable",
     "platform":  "windows-x64",
-    "released":  "2026-12-17",
-    "tag":  "dpg-cad-v0.29.3",
-    "release_page":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/tag/dpg-cad-v0.29.3",
-    "source_commit":  "5a5121e8bd39f5eeaf5a6b888320f52112dabf1a",
-    "notes":  "v0.29.3/RELEASE-NOTES.txt",
+    "released":  "2026-12-19",
+    "tag":  "dpg-cad-v0.29.4",
+    "release_page":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/tag/dpg-cad-v0.29.4",
+    "source_commit":  "e38ad5eb904e97823553d69035dac9d47bcc694c",
+    "notes":  "v0.29.4/RELEASE-NOTES.txt",
     "files":  [
                   {
-                      "name":  "DPG-CAD-V0.29.3-Windows-x64.msi",
+                      "name":  "DPG-CAD-V0.29.4-Windows-x64.msi",
                       "kind":  "msi",
-                      "size":  39038976,
-                      "sha256":  "96e86a02a54f2b5968b3794927aa8dc6d9f8eb97dc2797969d16b5c5887946c1",
-                      "url":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/download/dpg-cad-v0.29.3/DPG-CAD-V0.29.3-Windows-x64.msi"
+                      "size":  39071744,
+                      "sha256":  "dc99ed6d8c02c274da0b7f49fa98f6bbab667115a683f6cf3475696f5dc8b82e",
+                      "url":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/download/dpg-cad-v0.29.4/DPG-CAD-V0.29.4-Windows-x64.msi"
                   },
                   {
-                      "name":  "DPG-CAD-V0.29.3-Windows-x64-Portable.zip",
+                      "name":  "DPG-CAD-V0.29.4-Windows-x64-Portable.zip",
                       "kind":  "portable-zip",
-                      "size":  49270211,
-                      "sha256":  "d8d22213f4363262a776893f962276412568e2791201053b47854ad415f5f637",
-                      "url":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/download/dpg-cad-v0.29.3/DPG-CAD-V0.29.3-Windows-x64-Portable.zip"
+                      "size":  49346440,
+                      "sha256":  "6bf4c445af2084c01574b00e72fe472141de17ba4b0378762164da415762dd2b",
+                      "url":  "https://github.com/Dat-Phuong-Group/tms_releases/releases/download/dpg-cad-v0.29.4/DPG-CAD-V0.29.4-Windows-x64-Portable.zip"
                   }
               ]
 }

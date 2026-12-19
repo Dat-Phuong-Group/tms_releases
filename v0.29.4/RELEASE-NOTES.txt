@@ -1,0 +1,12 @@
+**DPG CAD 0.29.4 (bản vá)**
+
+**Sửa lỗi và cải tiến**
+- **Xref giữ trạng thái Unload trong file DWG:** xref được lưu ở trạng thái *Unloaded* nay vẫn *Unloaded* khi mở bản vẽ (giống AutoCAD), không còn tự nạp và hiện đè lên bản vẽ. Bấm *Reload* trong bảng *External References* để nạp lại khi cần; lưu ra DWG rồi mở lại vẫn giữ đúng trạng thái.
+- **Mỗi file xref chỉ đọc một lần:** xref lồng kiểu *Attach* trùng tên với xref của bản vẽ chính dùng chung bản và trạng thái của bản vẽ chính, không đọc lại lần thứ hai. Xref lồng kiểu *Overlay* giữ đúng quy tắc cũ (không hiện qua bản vẽ chính). Bản vẽ có nhiều xref mở nhanh hơn và vẽ ít đối tượng hơn.
+- **Bản vẽ có hàng trăm layer chạy mượt hơn:** danh sách layer trên palette *Layers*, hộp *LAYER*, ô dropdown chọn layer và menu *Layer* trong *Properties* chỉ vẽ các dòng đang thấy trên màn hình, chiều cao dòng cố định nên thanh cuộn luôn đúng. Các danh sách mở đúng tại layer hiện hành, kể cả khi khung palette thấp. Hộp *LAYER* chỉ quét lại các layer đang dùng khi bản vẽ thay đổi, không quét toàn bộ đối tượng ở mỗi khung hình.
+- **Hết giật khi rê chuột qua xref lớn:** sau khi *Reload* một xref nặng (hàng chục nghìn đối tượng, ví dụ xref địa hình), rê chuột, bấm chọn và quét crossing trên bản vẽ không còn giật, kể cả ở vùng trống nằm trong phạm vi nhiều xref lớn. Trước đây mỗi lần di chuột chương trình dựng lại hoặc đo lại toàn bộ xref để kiểm tra con trỏ (0,1–0,3 giây mỗi lần); nay nội dung xref được lập chỉ mục và chỉ phần quanh con trỏ được kiểm tra. Lần chọn đầu tiên sau khi mở hoặc *Reload* xref mất khoảng 0,2 giây để lập chỉ mục.
+- **Bắt điểm (OSNAP) trên xref:** khi có một xref nặng nằm chồng (ví dụ xref địa hình), chính xref đó và các xref khác lại bắt được điểm (*Endpoint*, *Midpoint*…) ở mọi chỗ, và nhanh hơn. Trước đây một lần dò chỉ xét được 20.000 đối tượng đầu, nên các nét nằm sau mốc đó không bắt được.
+
+**Lưu ý**
+- Giới hạn đã biết: file **DXF** do DPG CAD lưu mà **tất cả** xref đều đang *Unloaded* thì khi mở lại, các xref sẽ được nạp lại. File DWG không bị; nếu cần giữ trạng thái *Unload*, nên lưu DWG. Sẽ sửa trong bản 0.30.0.
+- Còn 2 chỗ hiển thị khác AutoCAD, sẽ sửa trong bản 0.30.0: một vùng hatch đặc màu đỏ của bản vẽ chính đang vẽ đè lên nét của xref (AutoCAD vẽ nét xref lên trên), và một ô màu vàng gần một nhãn chú thích.
