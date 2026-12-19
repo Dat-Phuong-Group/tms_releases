@@ -1,0 +1,11 @@
+**DPG CAD 0.29.5 (bản vá khẩn)**
+
+**Sửa lỗi**
+- **File DWG do DPG CAD lưu mở được trong AutoCAD:** trước đây mọi file DWG lưu từ DPG CAD ở định dạng 2004, 2010, 2013 và 2018, kể cả bản vẽ trống, đều bị AutoCAD báo *"Drawing file is not valid"*, lệnh *RECOVER* cũng không mở được. Lỗi này có từ các bản trước, không riêng 0.29.4. Nay bản vẽ tạo bằng DPG CAD mở được ở mọi định dạng. Bản vẽ gốc từ AutoCAD (nhiều xref, proxy…) lưu ở định dạng **2010** mở được trong AutoCAD 2027 với đa số file đã thử (31/33), đủ đối tượng vẽ (trừ đối tượng *proxy* của phần mềm khác nếu có), xref vẫn giữ trạng thái *Unloaded*.
+- **File DXF có hatch SOLID:** file DXF do DPG CAD lưu mà có hatch đặc *SOLID* (kể cả *gradient*) không còn bị AutoCAD báo *"expected group code 98"*. Hatch mẫu (*ANSI31*…) vẫn lưu như cũ.
+
+**Lưu ý khi gửi file cho người dùng AutoCAD**
+- Dùng *Save As* → lưu thành **một file riêng** ở định dạng **AutoCAD 2010 DWG** (không lưu đè lên file gốc để tránh mất đối tượng *proxy* nếu có). Định dạng 2018 (mặc định) và DXF vẫn còn bị AutoCAD từ chối với nhiều bản vẽ gốc từ AutoCAD (12/33 file ở định dạng 2018 và 32/33 file ở định dạng DXF trong bộ thử); đang sửa tiếp trong bản 0.29.6.
+- File DWG đã lưu bằng bản cũ: mở lại bằng DPG CAD 0.29.5 rồi dùng *Save As* ra file định dạng 2010.
+- Lệnh *AUDIT* của AutoCAD trên file DWG 2004 hoặc 2007 do DPG CAD lưu báo 6 lỗi ở kiểu bảng (*Table Style*) mặc định; file vẫn mở và dùng bình thường. Sẽ sửa trong bản 0.30.0.
+- Khi lưu DWG 2010 trở về trước, các đối tượng của phần mềm khác (*proxy*) không lưu được; DPG CAD liệt kê chúng ngay khi lưu.
