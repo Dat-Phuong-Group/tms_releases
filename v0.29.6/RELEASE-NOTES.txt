@@ -1,0 +1,19 @@
+**DPG CAD 0.29.6**
+
+**Sửa lỗi**
+- **DXF và DWG 2018 mở được trong AutoCAD với nhiều bản vẽ gốc AutoCAD hơn:** thử trên bộ 33 bản vẽ quy hoạch thực tế, file do DPG CAD lưu mở được trong AutoCAD 2027 như sau: **DXF 26/33** (bản 0.29.5: 1/33), **DWG 2018 23/33** (bản 0.29.5: 21/33), **DWG 2010 32/33** (bản 0.29.5: 31/33). Số đối tượng trong các file mở được khớp với bản gốc (trừ đối tượng *proxy* ở định dạng 2010 trở về trước, xem lưu ý bên dưới).
+- **Hatch từ AutoCAD hiện đúng như trong AutoCAD:** vòng bao quanh chữ (*text box*) trong hatch không còn bị tô kín; hatch đặc *SOLID* bỏ qua các đường bao hở, không còn vệt răng cưa. Các đặc tính này được giữ khi lưu.
+- **Lưu DWG không còn báo nhầm** kích thước chiều dài cung (*ARC_DIMENSION*) là *"Not saved"*: AutoCAD vẫn thấy đủ các kích thước này.
+- **Lưu DXF:** block không có tên trong bản vẽ AutoCAD được đặt tên *DPG_UNNAMED_BLOCK* (bản vẽ đang mở và file DWG vẫn giữ nguyên); ellipse hơi nghiêng khỏi mặt phẳng và đối tượng *proxy* của phần mềm khác (Civil 3D…) không còn làm AutoCAD từ chối cả file.
+- Lệnh *AUDIT* của AutoCAD không còn báo 6 lỗi kiểu bảng (*Table Style*) mặc định trên file DWG 2004/2007 do DPG CAD lưu.
+
+**Thay đổi khác**
+- **Mở bản vẽ có nhiều xref nhanh hơn** khoảng 20–35% so với bản 0.29.4.
+- **Cảnh báo mảng liên kết đời cũ:** khi lưu DWG 2013 hoặc 2018 một bản vẽ có mảng liên kết (*ARRAY*) được tạo từ AutoCAD 2010 trở về trước, dòng lệnh báo AutoCAD có thể không mở được file đó. DPG CAD không xoá hay đổi đối tượng nào.
+
+**Lưu ý khi gửi file cho người dùng AutoCAD**
+- Nếu khi lưu thấy cảnh báo mảng liên kết: dùng *Save As* → lưu thành **một file riêng** ở định dạng **AutoCAD 2010 DWG** để gửi người dùng AutoCAD, và giữ lại file đang làm (bản 2010 không giữ đối tượng *proxy* của phần mềm khác; nếu có, DPG CAD báo số lượng ngay trong cảnh báo).
+- Một số bản vẽ có *dynamic block* lưu dạng proxy vẫn chưa lưu được DXF mở trong AutoCAD; với các bản vẽ đó hãy gửi file DWG 2010.
+- Khi lưu DWG 2010 trở về trước, các đối tượng *proxy* của phần mềm khác vẫn không lưu được; DPG CAD liệt kê chúng ngay khi lưu.
+- File DXF chưa giữ trạng thái *Unloaded* của xref: xref đã Unload sẽ thành Loaded khi mở lại (file DWG vẫn giữ đúng). Sẽ sửa trong bản 0.30.0.
+- Cảnh báo mảng liên kết và các thông báo khi lưu ở dòng lệnh hiện chỉ có tiếng Anh; bản 0.30.0 sẽ dịch sang tiếng Việt và tiếng Trung.
