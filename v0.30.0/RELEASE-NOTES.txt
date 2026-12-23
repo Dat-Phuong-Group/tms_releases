@@ -1,0 +1,31 @@
+**DPG CAD 0.30.0**
+
+**Điểm mới**
+- **Bảng khối lượng liên kết Excel:** lệnh *DATALINK* đọc trực tiếp tệp Excel (*.xlsx*, *.xlsm*): chọn trang tính và vùng ô (để trống là lấy cả trang). Khi tệp Excel được lưu với số liệu mới, góc bản vẽ hiện thông báo để **cập nhật từng bảng hoặc tất cả**; có thể bật tự cập nhật trong *Options ▸ System* (chỉ chạy khi không có lệnh đang dở). Cập nhật **chỉ thay giá trị**: định dạng ô, bề rộng cột và chiều cao hàng giữ nguyên, kể cả bảng liên kết tệp CSV; hàng tự cao lên khi chữ xuống dòng; **một lần Undo** trả lại như cũ. Tệp bị chuyển chỗ hoặc đổi tên được báo rõ, bảng giữ số liệu cũ.
+- **Ribbon:** thẻ *Trang chủ* có ô chọn Layer, Màu, Kiểu đường và Độ dày nét; thẻ *Chú thích* có ô chọn kiểu chữ, kiểu kích thước, kiểu multileader và kiểu bảng, áp cho đối tượng đang chọn hoặc đặt làm kiểu hiện hành.
+- **In ấn:** *Options ▸ Files* có *Thư mục bảng nét in*, các bảng trong thư mục hiện trong hộp *Plot* và *Page Setup*. *Plot Style Manager* có **Lưu vào thư mục** và **Nạp lại từ thư mục**; *Sao chép*, *CTB mới*, *STB mới* chọn ngay bảng vừa tạo. Hộp *Plot* ghi tỉ lệ dạng *"X mm = Y đơn vị"* (hoặc inch) theo đúng đơn vị khổ giấy; *Scale lineweights* có tác dụng thật khi in layout.
+- **DIMSTYLE và MLEADERSTYLE:** danh sách mũi tên, kiểu đường, độ dày nét có hình mẫu bên cạnh tên.
+- **APPLOAD có cửa sổ riêng:** nạp LISP, danh sách đã nạp, lịch sử và *Startup Suite* (tự nạp cho mỗi bản vẽ mở ra). *Import Settings* chỉ nhận Startup Suite khi đánh dấu ô *"thay thế danh sách hiện tại"*.
+- **Layer:** menu ở tiêu đề cột trong *Layer Properties Manager* và palette *Layers* bật/tắt, đóng băng, khóa **tất cả layer đang hiện** trong một lần Undo (layer hiện hành được bỏ qua khi tắt hoặc đóng băng). Thêm *Chọn tất cả / Bỏ chọn tất cả* cho OVERKILL, Layer Translator, Drafting Settings (OSNAP), CUI và danh sách trong hộp thoại DCL.
+
+**Sửa lỗi**
+- **Bảng Excel nhúng (OLE)** đôi khi hiện nhầm một ảnh nằm bên trong sổ Excel thay cho bảng; nay hiện đúng bảng như AutoCAD.
+- **Xref ở trạng thái Unload được giữ nguyên khi lưu và mở DXF**, cả hai chiều với AutoCAD (đã hẹn ở bản 0.29.6).
+- Danh sách layer trên palette mở đúng tại layer hiện hành khi khởi động và khi đổi thẻ bản vẽ; menu Layer trong *Properties* gọn theo ô Layer (tối thiểu 220 px), không còn tràn sang bản vẽ.
+
+**Thay đổi khác**
+- **Nhanh hơn:** zoom và pan bản vẽ có block hoặc xref lớn dựng lại nhanh hơn trên máy nhiều nhân; rê chuột và chọn đối tượng tức thì trên bản vẽ ít đối tượng nhưng nhiều xref.
+- **Dòng lệnh theo ngôn ngữ giao diện (Việt, Trung):** thông báo khi lưu file (kể cả cảnh báo mảng liên kết đời cũ, đã hẹn ở bản 0.29.6), liên kết dữ liệu, nạp LISP, số đối tượng đã chọn, tên bước Undo/Redo. *Copy History* chép đúng chữ đang hiện; dòng dài tự xuống dòng trong ô lệnh nổi; thông báo liên kết không che ô lệnh.
+
+**Giới hạn đã biết**
+- Định dạng số của Excel chỉ giữ **số chữ số thập phân, phần trăm và ngày giờ**; chưa có phân cách hàng nghìn, tiền tệ, phân số.
+- Chưa đọc tệp Excel *.xls* đời cũ (hãy lưu lại thành *.xlsx*).
+- Số liệu lấy theo lần bấm **Save** cuối bên Excel; công thức hiện giá trị Excel đã lưu.
+- Canh lề riêng của từng ô trong bảng chưa giữ khi lưu DWG.
+- Chưa nhập được tệp *.ctb* nhị phân của AutoCAD; hãy dùng bảng nét in tạo trong DPG CAD (*Plot Style Manager*).
+- Đổi kiểu multileader đặt lại chiều cao chữ theo kiểu mới (Undo để lấy lại).
+- Ít gặp: tệp lưu từ bản rất cũ có layout ghi đơn vị giấy kiểu cũ sẽ mở ra ở inch; đơn vị giấy kiểu pixel không được giữ khi lưu; xuất layout ra SVG chưa áp độ dày nét theo bảng nét in.
+
+**Lưu ý khi gửi file cho người dùng AutoCAD** (như bản 0.29.6)
+- Nếu khi lưu thấy cảnh báo mảng liên kết: dùng *Save As* → lưu thành **một file riêng** ở định dạng **AutoCAD 2010 DWG** để gửi người dùng AutoCAD, và giữ lại file đang làm.
+- Một số bản vẽ có *dynamic block* lưu dạng proxy vẫn chưa lưu được DXF mở trong AutoCAD; với các bản vẽ đó hãy gửi file DWG 2010.
