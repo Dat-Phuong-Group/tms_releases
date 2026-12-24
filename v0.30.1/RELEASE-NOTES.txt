@@ -1,0 +1,30 @@
+**DPG CAD 0.30.1**
+
+**Điểm mới**
+- **Menu chuột phải trên bản vẽ có biểu tượng:** mỗi dòng có biểu tượng riêng, các lệnh chia nhóm rõ ràng khi đang chọn đối tượng. *Thứ tự vẽ* và *Nhóm* thành menu con (*Hủy nhóm* chỉ bật khi đối tượng đã thuộc một nhóm); có thêm *QuickCalc* ngay trong menu. *Thuộc tính nhanh* mở cho vùng đang chọn mà không đổi thiết lập *QPMODE*.
+- **Ribbon – Chọn màu khác...:** danh sách *Màu* có thêm dòng **Chọn màu khác...**, mở bảng màu chỉ số và màu thật (*True Color*) ngay trong danh sách. Ô *Màu* hiện đúng màu thật đang dùng thay vì màu chỉ số gần nhất.
+- **Ribbon gập panel khi cửa sổ hẹp:** các panel lần lượt gập từ phải sang thành một nút mang tên panel; bấm vào là mở cả panel, các danh sách bên trong (*Layer*, *Màu*, *Chọn màu khác...*) dùng như thường. **Escape đóng danh sách trước, rồi đến panel**; lệnh đang vẽ (ví dụ *LINE*) chỉ bị hủy ở lần Escape sau đó. Khi đã gập hết mà vẫn chật, thanh cuộn ngang vẫn còn.
+- **Gõ chữ để chọn Layer:** trong danh sách Layer trên *Ribbon*, palette *Layers* và *Properties*, gõ chữ để nhảy tới layer có tên bắt đầu bằng chữ đó, **Enter** để chọn. Phím gõ khi danh sách đang mở **không còn lọt xuống dòng lệnh**.
+
+**Sửa lỗi**
+- Escape đóng cửa sổ sửa kiểu kích thước (*DIMSTYLE ▸ Modify*); đang mở một danh sách trong đó thì chỉ đóng danh sách.
+- Hình mũi tên mẫu trong *DIMSTYLE* to hơn, dễ nhìn.
+- *APPLOAD ▸ Startup Suite*: bấm chỗ nào trên dòng cũng chọn được (trước chỉ ăn khi bấm vào chữ).
+- Hai nút *Tất cả / Của tôi* trong *Properties* không còn dính nhau; chữ *"đơn vị"* trong *Page Setup Manager* không còn sát mép.
+- **Dịch thêm:** thông báo của *REGEN* và *REGENALL* hiện theo ngôn ngữ giao diện (Việt, Trung); lý do lỗi trong hộp *Liên kết Excel* đổi theo khi đổi ngôn ngữ; hai liên kết cuối trang *Bắt đầu* đã có tiếng Trung.
+
+**Cải thiện hiệu năng**
+- **Rê chuột và kéo khung chọn qua block có hatch solid mượt hơn hẳn:** phần tô sáng (khi rê chuột và khi khung chọn window/crossing đang kéo) được vẽ bằng card đồ họa và chỉ dựng lại khi bản vẽ, kiểu tô sáng hoặc mức zoom thay đổi. Trên một bản vẽ thực tế, thời gian mỗi khung hình khi rê chuột lên block có hatch solid giảm từ khoảng **116 ms xuống khoảng 2 ms**, cả trong Model, layout và khung nhìn đang mở.
+
+**Giới hạn đã biết** (vẫn như bản 0.30.0)
+- Định dạng số của Excel chỉ giữ **số chữ số thập phân, phần trăm và ngày giờ**; chưa có phân cách hàng nghìn, tiền tệ, phân số.
+- Chưa đọc tệp Excel *.xls* đời cũ (hãy lưu lại thành *.xlsx*).
+- Số liệu lấy theo lần bấm **Save** cuối bên Excel; công thức hiện giá trị Excel đã lưu.
+- Canh lề riêng của từng ô trong bảng chưa giữ khi lưu DWG.
+- Chưa nhập được tệp *.ctb* nhị phân của AutoCAD; hãy dùng bảng nét in tạo trong DPG CAD (*Plot Style Manager*).
+- Đổi kiểu multileader đặt lại chiều cao chữ theo kiểu mới (Undo để lấy lại).
+- Ít gặp: tệp lưu từ bản rất cũ có layout ghi đơn vị giấy kiểu cũ sẽ mở ra ở inch; đơn vị giấy kiểu pixel không được giữ khi lưu; xuất layout ra SVG chưa áp độ dày nét theo bảng nét in.
+
+**Lưu ý khi gửi file cho người dùng AutoCAD** (như bản 0.29.6)
+- Nếu khi lưu thấy cảnh báo mảng liên kết: dùng *Save As* → lưu thành **một file riêng** ở định dạng **AutoCAD 2010 DWG** để gửi người dùng AutoCAD, và giữ lại file đang làm.
+- Một số bản vẽ có *dynamic block* lưu dạng proxy vẫn chưa lưu được DXF mở trong AutoCAD; với các bản vẽ đó hãy gửi file DWG 2010.
