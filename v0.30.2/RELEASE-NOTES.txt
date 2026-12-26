@@ -1,0 +1,53 @@
+**DPG CAD 0.30.2**
+
+Bản này đưa cách gõ lệnh, tùy chọn lệnh, kích đúp và phím tắt về gần với thói quen dùng AutoCAD.
+
+**Điểm mới**
+- **Lệnh tắt theo AutoCAD:** thêm *BC*, *BS*, *CBAR*, *CHK*, *STA*, *CL*, *CM*, *DLU*, *DRM*, *ER*, *HI*, *MEA*, *MLA*, *MLC*, *MLE*, *NVIEW*, *OR*, *SP*, *TA* (TEXTALIGN), *TEDIT*, *TH*, *CLI*, *CUBE*, *LAS*, *RA*, *ATI*; có thêm lệnh *ISOLATE*, *UNISOLATE*, *UNHIDE*.
+- **QP – Quick Properties cho vùng chọn:** gõ *QP* để mở bảng *Quick Properties* cho các đối tượng đang chọn (chưa chọn thì dòng lệnh hỏi *Select objects:*). Nút *QPMODE* trên thanh trạng thái vẫn như cũ.
+- **Gõ lệnh như trong script và LISP:** lệnh có tiền tố `_`, `_.` hoặc `'` chạy được ở dòng lệnh, kể cả các lệnh mở hộp thoại (ví dụ `_FILTER`, `'CLI`). **Lệnh LISP tự viết trùng tên một lệnh tắt** (ví dụ `c:TA`) thì lệnh LISP được chạy; gõ tên đầy đủ (TEXTALIGN) hoặc `.TA` vẫn ra lệnh có sẵn.
+- **TRIM chế độ Quick:** bấm vào nét **không giao** với nét nào thì nét đó bị xóa, như AutoCAD (trừ nét trên layer khóa). **EXTEND không bao giờ xóa nét**, kể cả khi giữ Shift để cắt.
+- **FILLET hai đường song song:** nối bằng **nửa vòng tròn** có đường kính bằng khoảng cách hai đường; bán kính *FILLETRAD* đang đặt giữ nguyên. *CHAMFER* hai đường song song vẫn báo *"Lines are parallel."* như AutoCAD.
+- **OFFSET spline và ellipse:** spline offset bám sát, cách đều suốt chiều dài (trước đây bị méo ở đường nhiều khúc lượn như đường đồng mức). Offset ellipse ra **spline kín** như AutoCAD; offset vào trong ellipse dẹt không còn vòng xoắn tự cắt.
+- **Tùy chọn lệnh mới:**
+  - *-INSERT* có **Explode**: chèn block thành các đối tượng rời.
+  - *-BOUNDARY* có **Advanced options**: *Island detection*, *Object type* (Polyline / Region), *Boundary set*.
+  - *-HATCH* có **User defined**: hỏi góc, khoảng cách và *Double hatch area?* (lưới đôi); lưu DXF mở lại vẫn đúng.
+  - Câu nhắc mới của *-BOUNDARY* và *-HATCH* đã có tiếng Việt và tiếng Trung.
+- **Biến hệ thống:** *PELLIPSE* = 1 vẽ ellipse thành polyline; *MIRRTEXT* quyết định chữ có bị lật khi *MIRROR* (cả khi lật bằng grip); *COPYMODE*, *CIRCLERAD*, *PDMODE*, *PDSIZE* gõ thẳng ở dòng lệnh.
+- **Polyline – Add Vertex giữ cung:** thêm đỉnh trên đoạn cung, hai nửa vẫn là cung nối trơn (trước đây bị gãy thành đoạn thẳng).
+- **SPLFRAME và PEDIT Spline/Fit giữ khung gốc:** *SPLFRAME* = 1 hiện khung gốc (đường mảnh nối các đỉnh ban đầu, không in, không chọn được); *PEDIT ▸ Decurve* trả polyline về **đúng các đỉnh ban đầu**. Giữ nguyên khi lưu DXF.
+- **Kích đúp theo loại đối tượng** (*DBLCLKEDIT* = 1): Polyline → *PEDIT*, Spline → *SPLINEDIT*, Multiline → *MLEDIT*, ảnh → *IMAGEADJUST*, xref → *REFEDIT*, block thường → *BEDIT*, block có attribute → hộp sửa attribute, chữ và kích thước → sửa chữ; đường thẳng, đường tròn, cung, ellipse, điểm... → *Quick Properties*.
+- **Menu grip khi rê chuột:** để yên chuột trên grip khoảng nửa giây là hiện menu của grip đó (*Stretch*, *Add Vertex*, *Remove Vertex*, *Convert to Arc*...). Không bung ra khi đang kéo grip hoặc đang chạy lệnh. *GRIPMULTIFUNCTIONAL* = 0 hoặc 1 tắt menu này.
+- **Phím tắt như AutoCAD trên Windows:**
+  - **Phím đổi nghĩa so với bản 0.30.1** (người đang dùng lưu ý):
+    - **Ctrl+W** = bật/tắt chọn luân phiên (*Selection Cycling*). Trước đây Ctrl+W đóng bản vẽ.
+    - **Ctrl+F4** = đóng bản vẽ (thay cho Ctrl+W cũ).
+    - **Ctrl+F** = bật/tắt bắt điểm *OSNAP*, dùng song song với **F3**. Trước đây Ctrl+F mở hộp tìm chữ; nay tìm chữ bằng lệnh **FIND** (gõ lệnh hoặc chọn trong menu).
+    - **Ctrl+Y** vẫn là *Redo* như trước (*Ctrl+Shift+Z* cũng dùng được).
+  - *Ctrl+B / G / L / U* (Snap / Grid / Ortho / Polar), *Ctrl+E* (mặt phẳng isometric), *Ctrl+J* và *Ctrl+M* (như Enter), *Ctrl+0* (Clean Screen).
+  - *Ctrl+Shift+L* (chọn lại nhóm trước), *Ctrl+Shift+P* (Quick Properties), *Ctrl+PageUp / PageDown* (layout trước / sau), *Ctrl+Tab / Ctrl+Shift+Tab* (bản vẽ kế tiếp / trước).
+  - **Ctrl+Shift+H** ẩn các bảng đang mở; bấm lần nữa **hiện lại đúng các bảng đó**, bảng vốn đóng vẫn đóng. Menu *Cửa sổ ▸ Hiện lại các bảng* cũng làm được việc này.
+- **Ribbon khi cửa sổ hẹp:** các tab không đủ chỗ dồn vào nút **»** (bấm để chọn tab), tab đang mở luôn nằm trên hàng, nút thu gọn Ribbon luôn thấy được. Escape đóng menu » trước; lệnh đang vẽ chỉ bị hủy ở lần Escape sau đó.
+
+**Sửa lỗi**
+- Lỗi từ các nút và hộp thoại (*Publish Selected Layouts*, *Dimension / Multileader / Table Style*, nút lệnh *Ribbon*, menu chuột phải, *Layer Merge*, nạp lại xref...) **chỉ hiện một dòng** trên dòng lệnh; trước đây hiện hai lần.
+- Chữ *简体中文* trong danh sách chọn ngôn ngữ (giao diện tiếng Anh và tiếng Việt) không còn lệch dòng.
+
+**Giới hạn đã biết**
+- Hatch *User defined* sau khi tạo: *HATCHEDIT* và bảng *Properties* **chưa sửa được khoảng cách và lưới đôi**.
+- Chưa có lệnh gõ *HIDEPALETTES* / *SHOWPALETTES* ở dòng lệnh; dùng **Ctrl+Shift+H** hoặc menu *Cửa sổ*.
+- Khung *SPLFRAME* chưa được ghi vào DWG (đường cong vẫn đúng hình; DXF thì giữ khung).
+- *FILTER*, *PASTESPEC*, *LAYWALK*, *LAYTRANS* gọi từ script hoặc `(command ...)` trong LISP báo *Unknown command* và script dừng ở dòng đó (các lệnh này chỉ có hộp thoại); gõ ở dòng lệnh thì chạy bình thường.
+- Chưa có *Ctrl+I* (COORDS), *Ctrl+R* (chuyển vòng khung nhìn), *Ctrl+Shift+X*.
+- *LAS* mở bảng *Layers* (mục *Layer State*); chưa có hộp *Layer States Manager* riêng.
+
+**Vẫn như bản 0.30.1**
+- Định dạng số của Excel chỉ giữ **số chữ số thập phân, phần trăm và ngày giờ**; chưa có phân cách hàng nghìn, tiền tệ, phân số. Chưa đọc tệp Excel *.xls* đời cũ (hãy lưu lại thành *.xlsx*). Số liệu lấy theo lần bấm **Save** cuối bên Excel.
+- Canh lề riêng của từng ô trong bảng chưa giữ khi lưu DWG.
+- Chưa nhập được tệp *.ctb* nhị phân của AutoCAD; hãy dùng bảng nét in tạo trong DPG CAD (*Plot Style Manager*).
+- Đổi kiểu multileader đặt lại chiều cao chữ theo kiểu mới (Undo để lấy lại).
+
+**Lưu ý khi gửi file cho người dùng AutoCAD** (như bản 0.29.6)
+- Nếu khi lưu thấy cảnh báo mảng liên kết: dùng *Save As* → lưu thành **một file riêng** ở định dạng **AutoCAD 2010 DWG** để gửi người dùng AutoCAD, và giữ lại file đang làm.
+- Một số bản vẽ có *dynamic block* lưu dạng proxy vẫn chưa lưu được DXF mở trong AutoCAD; với các bản vẽ đó hãy gửi file DWG 2010.
