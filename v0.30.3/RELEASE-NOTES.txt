@@ -1,0 +1,40 @@
+**DPG CAD 0.30.3**
+
+Bản này làm việc với tệp quy hoạch thật thuận hơn, thêm các lệnh nhỏ hay dùng (SAVEALL, TCASE, ADDSELECTED, Layer States Manager) và trả nốt các nợ của bản 0.30.2.
+
+**Điểm mới**
+- **Mở đúng layout đã lưu:** bản vẽ lưu khi đang ở một layout (ví dụ *FIT*) thì mở ra **đúng layout đó**, như AutoCAD; bản vẽ lưu ở Model vẫn mở ở Model. Lưu lại (DWG hoặc DXF) ghi nhớ tab đang mở.
+- **Lệnh cửa sổ chạy được từ script và LISP:** *FILTER*, *LAYWALK*, *LAYTRANS*, *PASTESPEC*, *HIDEPALETTES*, *SHOWPALETTES*, *LAYERSTATE*… gọi từ script hoặc `(command ...)` không còn báo *Unknown command*; hộp thoại mở ra nhưng **không làm treo script**.
+- **REDRAWALL / RA:** vẽ lại màn hình như *REDRAW*, gõ ở dòng lệnh hay gọi từ script đều được.
+- **HIDEPALETTES / SHOWPALETTES** gõ được ở dòng lệnh (cùng việc với **Ctrl+Shift+H**).
+- **SAVEALL:** lưu mọi bản vẽ đang mở đã sửa. Bản vẽ chưa có tên thì lần lượt mở hộp *Save As*; bấm *Cancel* thì dừng ở bản đó. Có trong menu *File* và menu chuột phải trên tab bản vẽ.
+- **TCASE:** đổi chữ hoa/thường cho TEXT, MTEXT, attribute, chữ kích thước và multileader: *Sentence / lower / UPPER / Title / tOGGLE* (tOGGLE gõ tắt *O*), **đúng chữ tiếng Việt có dấu** (`đ` ↔ `Đ`). Giữ nguyên mã định dạng của MTEXT. **Chỉ đổi chữ Unicode**; chữ dùng font TCVN3/VNI cũ được **giữ nguyên** và dòng lệnh báo số đối tượng bỏ qua (muốn đổi thì chạy *CHUYENMA* sang Unicode trước).
+- **ADDSELECTED** (menu chuột phải ▸ *Add Selected*): vẽ đối tượng mới cùng loại với đối tượng đã chọn, lấy theo layer, màu, kiểu đường, độ dày nét, tỉ lệ kiểu đường; chữ lấy kiểu chữ và chiều cao, kích thước lấy kiểu kích thước, block lấy tên block (không điền sẵn tên với block ẩn danh `*U…` và xref), hatch lấy mẫu, tỉ lệ, góc (hatch *User defined* lấy cả khoảng cách và lưới đôi). Xong lệnh, thiết lập hiện hành trở về như trước. Lệnh chỉ lấy **một** đối tượng mẫu: chưa chọn gì thì hỏi chọn; **đã chọn trước nhiều đối tượng (kể cả khác loại) thì bỏ vùng chọn đó** và hỏi chọn lại một đối tượng.
+- **Layer States Manager** (*LAYERSTATE*, *LAS*, *LMAN*, menu *Format*): hộp thoại riêng để tạo, cập nhật, đổi tên, xoá và khôi phục trạng thái layer, có **mô tả**, chọn **thuộc tính nào được khôi phục** (bật/tắt, đóng băng, khoá, màu, kiểu đường, độ dày nét, in, độ trong suốt…) và tuỳ chọn **tắt các layer không có trong trạng thái**. Bản dòng lệnh *-LAYERSTATE* `[?/Save/Restore/Edit/Name/Delete]` chạy được trong script. Giữ nguyên khi lưu DXF và DWG; trạng thái lưu từ bản cũ vẫn đọc được.
+- **Hatch User defined sửa được sau khi tạo:** bảng *Properties* có dòng *Type* (*Predefined* / *User defined*), *Spacing* và *Double*; hộp thoại *HATCHEDIT* có ô *Type*, *Spacing*, *Double*; *-HATCHEDIT* hỏi góc, khoảng cách và lưới đôi. Hình vẽ cập nhật ngay; lưu DXF/DWG mở lại vẫn đúng.
+- **Ctrl+I** ẩn/hiện ô toạ độ trên thanh trạng thái (như mục *Coordinates* trong nút ≡ cuối thanh trạng thái).
+- **Tiếng Việt và tiếng Trung:** câu hỏi ở dòng lệnh của các lệnh mới (*SAVEALL*, *TCASE*, *-LAYERSTATE*, *-HATCHEDIT*…) đều đã có bản dịch; từ khoá tuỳ chọn vẫn gõ bằng tiếng Anh như AutoCAD.
+
+**Sửa lỗi**
+- **`-H` / `-BH`** mở *-HATCH* ở dòng lệnh (trước đây mở hộp thoại Hatch). Các lệnh tắt gõ kèm `-` khác cũng chạy dạng dòng lệnh nếu lệnh đó có: *-D* (-DIMSTYLE), *-ST* (-STYLE), *-AR* (-ARRAY), *-W* (-WBLOCK), *-OS* (-OSNAP)…
+- Bấm **Ctrl+0** (Clean Screen) không phản hồi — đã được liệt kê trong ghi chú 0.30.2 nhưng thực tế chưa chạy khi bấm phím. Nay bấm để bật, bấm lần nữa để tắt.
+- Bảng *Properties* đổi mẫu hatch sang một mẫu nạp từ tệp *.pat* không còn làm mất nét mẫu.
+- Khung *Có gì mới* và *Lộ trình phát triển*: chữ cuối dòng không còn nằm dưới thanh cuộn.
+- Tooltip nút ngôn ngữ: chữ *简体中文* không còn lệch dòng.
+- Đổi ngôn ngữ giao diện qua kênh điều khiển (tự động hoá) không còn làm ẩn Ribbon.
+**Giới hạn đã biết**
+- *ADDSELECTED* trên **hatch** mở *HATCH* ở **dòng lệnh**, không mở hộp thoại Hatch (mẫu, tỉ lệ, góc vẫn lấy đúng theo hatch đã chọn).
+- **Ctrl+I** hiện chỉ ẩn/hiện ô toạ độ; **chưa** đổi biến *COORDS* (toạ độ đứng yên / chạy theo chuột) như AutoCAD.
+- Chưa có *Ctrl+R* (chuyển vòng khung nhìn) và *Ctrl+Shift+X*.
+- Layer States Manager: chưa *Import/Export* tệp *.las*, chưa đọc trạng thái layer do AutoCAD tạo.
+- Tệp quy hoạch mở ở layout *FIT*: tờ giấy có thể lệch xa nội dung, và một số đối tượng OLE (bảng Excel nhúng) có thể vẽ thành một thanh cuộn lớn ở Model; đang chờ đối chiếu với AutoCAD, sẽ sửa ở bản sau.
+
+**Vẫn như bản 0.30.2**
+- Định dạng số của Excel chỉ giữ **số chữ số thập phân, phần trăm và ngày giờ**; chưa có phân cách hàng nghìn, tiền tệ, phân số. Chưa đọc tệp Excel *.xls* đời cũ (hãy lưu lại thành *.xlsx*). Số liệu lấy theo lần bấm **Save** cuối bên Excel.
+- Canh lề riêng của từng ô trong bảng chưa giữ khi lưu DWG.
+- Chưa nhập được tệp *.ctb* nhị phân của AutoCAD; hãy dùng bảng nét in tạo trong DPG CAD (*Plot Style Manager*).
+- Đổi kiểu multileader đặt lại chiều cao chữ theo kiểu mới (Undo để lấy lại).
+
+**Lưu ý khi gửi file cho người dùng AutoCAD** (như bản 0.29.6)
+- Nếu khi lưu thấy cảnh báo mảng liên kết: dùng *Save As* → lưu thành **một file riêng** ở định dạng **AutoCAD 2010 DWG** để gửi người dùng AutoCAD, và giữ lại file đang làm.
+- Một số bản vẽ có *dynamic block* lưu dạng proxy vẫn chưa lưu được DXF mở trong AutoCAD; với các bản vẽ đó hãy gửi file DWG 2010.
