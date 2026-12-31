@@ -1,0 +1,37 @@
+**DPG CAD 0.30.4**
+
+Bản này làm việc với bản vẽ lớn mượt hơn (hatch lớn, khung nhìn layout), sửa bảng Excel nhúng hiện sai, thêm *Ctrl+R* và biến *COORDS* như AutoCAD, và dịch đủ các câu hỏi ở dòng lệnh sang tiếng Việt và tiếng Trung.
+
+**Điểm mới**
+- **Hatch lớn không còn giật:** rê, kích và quét khung chọn qua hatch lớn (ví dụ ghế trong *MAU NHA.dwg*, biên hàng chục nghìn đỉnh) nhanh hơn nhiều: mỗi lần di chuột qua ghế từ 43–66 ms xuống khoảng 10 ms, kéo khung chọn 8 ghế từ 172 ms xuống 7 ms. Hatch có lỗ/đảo vẫn tô sáng đúng hình.
+- **Bắt điểm trên hatch (*OSNAPHATCH* = 1)** chỉ xét các cạnh gần con trỏ, không duyệt cả hatch mỗi lần di chuột.
+- **Zoom/pan trong khung nhìn layout đã mở khóa** không còn dựng lại cả layout mỗi bước: 30 bước zoom trên tệp quy hoạch từ 16–17 giây xuống khoảng 1,3 giây.
+- **Ctrl+I đổi biến *COORDS*** như AutoCAD (tọa độ đứng yên ↔ chạy theo chuột), dòng lệnh báo *<Coords off>* / *<Coords on>* (giao diện tiếng Việt: *<Tọa độ tắt>* / *<Tọa độ bật>*). **Khác bản 0.30.3:** Ctrl+I không còn ẩn/hiện ô tọa độ, nên **ô tọa độ không còn bị ẩn** do bấm nhầm. Muốn ẩn/hiện ô tọa độ: nút ≡ cuối thanh trạng thái. *COORDS* được nhớ qua lần mở sau.
+- **Biến mới gõ được ở dòng lệnh** (và *SETVAR* / *GETVAR*): *COORDS* (0/1/2), *HPSPACE* (khoảng cách hatch *User defined*), *HPDOUBLE* (lưới đôi).
+- **Ctrl+R:** chuyển vòng qua các khung nhìn (Model chia nhiều ô, hoặc các khung nhìn trong layout khi đang làm việc trong khung nhìn).
+- **ADDSELECTED trên hatch** mở hộp thoại *Hatch and Gradient* với mẫu, tỉ lệ, góc (hatch *User defined*: khoảng cách và lưới đôi) của hatch đã chọn. *OK* vẽ hatch mới; *Cancel* hoặc *Esc* để bản vẽ y nguyên, không để lại bước undo. Đặt *HPDLGMODE* = 0 thì chạy *HATCH* ở dòng lệnh như trước.
+- **Tiếng Việt và tiếng Trung:** **mọi câu hỏi (dòng nhắc) của lệnh** ở dòng lệnh đã có bản dịch; từ khóa tùy chọn trong `[...]` và `<...>` vẫn gõ bằng tiếng Anh như AutoCAD. Ngoài ra đã dịch thêm khoảng 100 câu báo kết quả hay gặp (còn khoảng 350 mẫu câu báo kết quả ít gặp vẫn hiện tiếng Anh): *\*Cancel\**, *\*Invalid selection\**, các câu báo nhập sai, dòng *Current settings* của OFFSET / TRIM / COPY, đối tượng trên layer bị khóa, xref, nhóm, kiểu đường, kết quả SAVEALL / TCASE / CHUYENMA…
+- Tiếng Việt thống nhất cách đặt dấu kiểu cũ (*tùy, xóa, hóa, khóa*).
+
+**Sửa lỗi**
+- **Bảng Excel dán vào bản vẽ (OLE) có nút lọc ▼** không còn hiện thành một thanh xám lớn ở Model (ví dụ bảng thống kê sử dụng đất trong tệp quy hoạch): nay vẽ đủ bảng, nút ▼ nhỏ đúng chỗ.
+- Bảng Excel nhúng (kể cả bảng lưu dạng hình WMF) hiện lại **đường kẻ ô mảnh 1 px và màu nền hàng / tiêu đề** bị mất trước đây; màu nền không che chữ.
+- Hộp thoại **Hatch and Gradient** đóng được bằng phím **Esc** (như *Cancel*); khi đang mở danh sách xổ xuống thì *Esc* chỉ đóng danh sách đó.
+
+**Giới hạn đã biết**
+- *ADDSELECTED* trên hatch **gradient** mở đúng thẻ *Gradient* nhưng chưa lấy màu của hatch mẫu (dùng màu mặc định).
+- *Ctrl+R* khi đang ở giấy (ngoài khung nhìn) chưa làm gì; đang đối chiếu với AutoCAD.
+- LISP: nhiều biểu thức trên cùng một dòng chỉ chạy biểu thức đầu; hãy xuống dòng cho từng biểu thức.
+- Chưa có *Ctrl+Shift+X*. Layer States Manager chưa *Import/Export* tệp *.las*, chưa đọc trạng thái layer do AutoCAD tạo.
+- Tệp quy hoạch mở ở layout *FIT*: tờ giấy có thể lệch xa nội dung; đang chờ đối chiếu với AutoCAD.
+- Một số dòng thiết lập ở dòng lệnh (ví dụ *Current settings* của FILLET, SPLINE) vẫn hiện tiếng Anh.
+
+**Vẫn như bản 0.30.3**
+- Định dạng số của Excel chỉ giữ **số chữ số thập phân, phần trăm và ngày giờ**; chưa có phân cách hàng nghìn, tiền tệ, phân số. Chưa đọc tệp Excel *.xls* đời cũ (hãy lưu lại thành *.xlsx*). Số liệu lấy theo lần bấm **Save** cuối bên Excel.
+- Canh lề riêng của từng ô trong bảng chưa giữ khi lưu DWG.
+- Chưa nhập được tệp *.ctb* nhị phân của AutoCAD; hãy dùng bảng nét in tạo trong DPG CAD (*Plot Style Manager*).
+- Đổi kiểu multileader đặt lại chiều cao chữ theo kiểu mới (Undo để lấy lại).
+
+**Lưu ý khi gửi file cho người dùng AutoCAD** (như bản 0.29.6)
+- Nếu khi lưu thấy cảnh báo mảng liên kết: dùng *Save As* → lưu thành **một file riêng** ở định dạng **AutoCAD 2010 DWG** để gửi người dùng AutoCAD, và giữ lại file đang làm.
+- Một số bản vẽ có *dynamic block* lưu dạng proxy vẫn chưa lưu được DXF mở trong AutoCAD; với các bản vẽ đó hãy gửi file DWG 2010.
